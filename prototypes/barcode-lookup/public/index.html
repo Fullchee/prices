@@ -34,6 +34,7 @@
     </select>
   </label>
   <button id="start">Start camera</button>
+  <label><button type="button" onclick="this.nextElementSibling.click()">Take photo</button><input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
 </div>
 <video id="video" playsinline muted hidden></video>
 <div id="status"></div>
@@ -55,7 +56,10 @@ const $ = (id) => document.getElementById(id);
 const scans = [];
 let lastCode = null;
 
-async function getDetector() {
+let detectorPromise;
+const getDetector = () => (detectorPromise ??= createDetector());
+
+async function createDetector() {
   const formats = ["ean_13", "ean_8", "upc_a", "upc_e"];
   if ("BarcodeDetector" in window) return { detector: new window.BarcodeDetector({ formats }), engine: "native" };
   const { BarcodeDetector: Polyfill } = await import("https://cdn.jsdelivr.net/npm/barcode-detector@3.2.3/pure/+esm");
@@ -124,6 +128,20 @@ $("start").onclick = async () => {
     $("status").textContent = `Scanned ${hit.rawValue} (${hit.format})`;
     lookup(hit.rawValue);
   }, 300);
+};
+
+$("photo").onchange = async () => {
+  const file = $("photo").files[0];
+  if (!file) return;
+  const { detector } = await getDetector();
+  const [hit] = await detector.detect(await createImageBitmap(file));
+  $("photo").value = "";
+  if (!hit) {
+    $("status").textContent = "No barcode found in the photo. Try closer, with the barcode flat and in focus.";
+    return;
+  }
+  $("status").textContent = `Photo: ${hit.rawValue} (${hit.format})`;
+  lookup(hit.rawValue);
 };
 
 $("manual").onsubmit = (e) => {
