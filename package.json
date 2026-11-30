@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#db/*": "./db/*"
+    "#db/*": "./db/*",
+    "#src/*": "./src/*"
   },
   "scripts": {
     "prepare": "lefthook install",

@@ -2,8 +2,8 @@ import { SignJWT, createLocalJWKSet, exportJWK, generateKeyPair } from "jose";
 import { afterAll, describe, expect, it } from "vite-plus/test";
 import { getPlatformProxy } from "wrangler";
 import migration from "#db/migrations/0001_init.sql?raw";
-import { createWorker } from "./index.ts";
-import type { Env } from "./index.ts";
+import { createWorker } from "#src/worker/index.ts";
+import type { Env } from "#src/worker/index.ts";
 
 const TEAM = "test-team.cloudflareaccess.com";
 const AUD = "test-audience";
@@ -73,6 +73,12 @@ describe("worker API", () => {
   it("lets wrangler dev on localhost through without a token", async () => {
     const { worker, env } = await ready;
     const response = await worker.fetch(new Request("http://localhost:8787/api/health"), env);
+    expect(response.status).toBe(200);
+  });
+
+  it("lets wrangler dev on 127.0.0.1 through without a token", async () => {
+    const { worker, env } = await ready;
+    const response = await worker.fetch(new Request("http://127.0.0.1:8787/api/health"), env);
     expect(response.status).toBe(200);
   });
 

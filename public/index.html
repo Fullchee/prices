@@ -51,8 +51,12 @@
     <p id="status">Checking the connection…</p>
     <script type="module">
       const status = document.querySelector("#status");
-      const response = await fetch("/api/health");
-      if (response.ok) {
+      // An expired Access session redirects the fetch to the login page cross-origin, which throws.
+      const response = await fetch("/api/health").catch(() => undefined);
+      if (!response) {
+        status.textContent = "Not signed in. Reload to sign in again.";
+        status.className = "bad";
+      } else if (response.ok) {
         const { stores } = await response.json();
         status.textContent = `Connected. ${stores} stores ready.`;
         status.className = "ok";
