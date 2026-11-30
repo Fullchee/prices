@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode lookup prototype</title>
+<style>
+  :root { --bg:#fff; --fg:#111; --muted:#666; --ok:#0a7d32; --miss:#b3261e; --line:#ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#eee; --muted:#999; --ok:#5fd17f; --miss:#ff8a80; --line:#333; } }
+  body { margin:0; padding:16px; font:16px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .note { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  video { width:100%; max-height:40vh; background:#000; border-radius:8px; object-fit:cover; }
+  .row { display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+  button, select, input { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  input { flex:1; min-width:0; }
+  #status { font-size:14px; color:var(--muted); min-height:1.4em; }
+  #summary { font-weight:600; margin:12px 0 4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+  .ok { color:var(--ok); } .miss { color:var(--miss); }
+  code { font-size:12px; }
+</style>
+</head>
+<body>
+<h1>Barcode lookup prototype</h1>
+<p class="note">PROTOTYPE, throwaway. Question: do free databases know the products I buy? Scan 10 pantry items, then tap "Copy results".</p>
+
+<div class="row">
+  <label>Bought at
+    <select id="store">
+      <option>No Frills</option><option>FreshCo</option><option>Costco</option>
+      <option>Food Basics</option><option>Loblaws</option><option>Other</option>
+    </select>
+  </label>
+  <button id="start">Start camera</button>
+</div>
+<video id="video" playsinline muted hidden></video>
+<div id="status"></div>
+
+<form id="manual" class="row">
+  <input id="code" inputmode="numeric" placeholder="Or type a barcode">
+  <button>Look up</button>
+</form>
+
+<div id="summary"></div>
+<table>
+  <thead><tr><th>Store</th><th>Barcode</th><th>Open Food Facts</th><th>UPCitemdb</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="row"><button id="copy">Copy results</button></div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const scans = [];
+let lastCode = null;
+
+async function getDetector() {
+  const formats = ["ean_13", "ean_8", "upc_a", "upc_e"];
+  if ("BarcodeDetector" in window) return { detector: new BarcodeDetector({ formats }), engine: "native" };
+  const { BarcodeDetector } = await import("https://cdn.jsdelivr.net/npm/barcode-detector@3.2.3/pure/+esm");
+  return { detector: new BarcodeDetector({ formats }), engine: "polyfill (zxing wasm)" };
+}
+
+async function lookupOpenFoodFacts(code) {
+  const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,brands,quantity`);
+  const data = await res.json();
+  if (data.status !== 1) return null;
+  const p = data.product;
+  return [p.brands, p.product_name, p.quantity].filter(Boolean).join(" · ") || "(found, no name)";
+}
+
+async function lookupUpcItemDb(code) {
+  // UPCitemdb blocks browser calls from other sites, so a Pages Function proxies it.
+  const res = await fetch(`/api/upc?code=${code}`);
+  if (res.status === 429) return "rate limited";
+  const data = await res.json();
+  return data.items?.[0]?.title ?? null;
+}
+
+async function lookup(code) {
+  const scan = { store: $("store").value, code, off: "…", upc: "…" };
+  scans.unshift(scan);
+  render();
+  const [off, upc] = await Promise.allSettled([lookupOpenFoodFacts(code), lookupUpcItemDb(code)]);
+  scan.off = off.status === "fulfilled" ? off.value : `error: ${off.reason}`;
+  scan.upc = upc.status === "fulfilled" ? upc.value : `error: ${upc.reason}`;
+  render();
+}
+
+// Product names are crowdsourced, so escape them before rendering.
+const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function cell(value) {
+  if (value === "…") return `<td>…</td>`;
+  return value ? `<td class="ok">${escape(value)}</td>` : `<td class="miss">not found</td>`;
+}
+
+function render() {
+  $("rows").innerHTML = scans.map((s) =>
+    `<tr><td>${s.store}</td><td><code>${s.code}</code></td>${cell(s.off)}${cell(s.upc)}</tr>`).join("");
+  const done = scans.filter((s) => s.off !== "…");
+  const offHits = done.filter((s) => s.off).length;
+  const eitherHits = done.filter((s) => s.off || (s.upc && s.upc !== "rate limited")).length;
+  $("summary").textContent = done.length
+    ? `Open Food Facts: ${offHits}/${done.length} · Either source: ${eitherHits}/${done.length}`
+    : "";
+}
+
+$("start").onclick = async () => {
+  const { detector, engine } = await getDetector();
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+  const video = $("video");
+  video.srcObject = stream;
+  video.hidden = false;
+  await video.play();
+  $("start").hidden = true;
+  $("status").textContent = `Scanning with ${engine}. Point at a barcode.`;
+  setInterval(async () => {
+    const [hit] = await detector.detect(video);
+    if (!hit || hit.rawValue === lastCode) return;
+    lastCode = hit.rawValue;
+    navigator.vibrate?.(80);
+    $("status").textContent = `Scanned ${hit.rawValue} (${hit.format})`;
+    lookup(hit.rawValue);
+  }, 300);
+};
+
+$("manual").onsubmit = (e) => {
+  e.preventDefault();
+  const code = $("code").value.trim();
+  if (code) lookup(code);
+  $("code").value = "";
+};
+
+$("copy").onclick = async () => {
+  const lines = ["| Store | Barcode | Open Food Facts | UPCitemdb |", "|---|---|---|---|",
+    ...scans.map((s) => `| ${s.store} | ${s.code} | ${s.off ?? "not found"} | ${s.upc ?? "not found"} |`),
+    "", $("summary").textContent];
+  await navigator.clipboard.writeText(lines.join("\n"));
+  $("copy").textContent = "Copied";
+};
+</script>
+</body>
+</html>
