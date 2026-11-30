@@ -57,9 +57,9 @@ let lastCode = null;
 
 async function getDetector() {
   const formats = ["ean_13", "ean_8", "upc_a", "upc_e"];
-  if ("BarcodeDetector" in window) return { detector: new BarcodeDetector({ formats }), engine: "native" };
-  const { BarcodeDetector } = await import("https://cdn.jsdelivr.net/npm/barcode-detector@3.2.3/pure/+esm");
-  return { detector: new BarcodeDetector({ formats }), engine: "polyfill (zxing wasm)" };
+  if ("BarcodeDetector" in window) return { detector: new window.BarcodeDetector({ formats }), engine: "native" };
+  const { BarcodeDetector: Polyfill } = await import("https://cdn.jsdelivr.net/npm/barcode-detector@3.2.3/pure/+esm");
+  return { detector: new Polyfill({ formats }), engine: "polyfill (zxing wasm)" };
 }
 
 async function lookupOpenFoodFacts(code) {
