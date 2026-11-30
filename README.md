@@ -36,19 +36,17 @@ Sign-in is Cloudflare Access with a one-time PIN sent to an allowed email. The A
 
 ### One-time setup
 
-1. In the Cloudflare dashboard, open **Zero Trust** and create a team on the free plan.
-2. Create an API token (**My Profile → API Tokens → Create Custom Token**) with these account permissions:
-   - Access: Apps and Policies → Edit
-   - Access: Organizations, Identity Providers, and Groups → Read
-   - D1 → Edit
-   - Workers Scripts → Read
-3. If you turned on Access for `workers.dev` in the dashboard before, delete that `prices` app under **Zero Trust → Access → Applications**. Terraform creates its own.
-4. Copy `infra/terraform.tfvars.example` to `infra/terraform.tfvars` and fill in your account ID and email.
+Run `scripts/cloudflare-setup.sh` in a terminal. It walks you through four stages:
+
+1. Writes `infra/terraform.tfvars` with your account ID and email.
+2. Opens the dashboard to create a Zero Trust team on the Free plan.
+3. Has you create an API token and saves it to Keychain.
+4. Checks the token and team, and offers to delete a `prices` Access app made earlier in the dashboard.
 
 ### Apply changes
 
 ```sh
-export CLOUDFLARE_API_TOKEN=…
+export CLOUDFLARE_API_TOKEN=$(security find-generic-password -s cloudflare-prices-terraform -w)
 bun run infra:plan
 bun run infra:apply   # applies, then writes the Access vars into wrangler.jsonc
 bun run deploy
