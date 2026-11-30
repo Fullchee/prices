@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # fallow reads git history for churn hotspots.
+          fetch-depth: 0
+      # Installs node, bun, shellcheck, shfmt and zizmor at the versions mise.toml pins.
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+      - run: bun install --frozen-lockfile
+
+      # Each check runs even when an earlier one fails, so one run shows every failure.
+      - run: bun run check
+        if: ${{ !cancelled() }}
+      - run: bun run test
+        if: ${{ !cancelled() }}
+      - run: bun run lint:sh
+        if: ${{ !cancelled() }}
+      - run: bun run fallow
+        if: ${{ !cancelled() }}
+      - run: bun run lint:actions
+        if: ${{ !cancelled() }}

@@ -1,0 +1,3 @@
+# Blocking so agents get a worktree where lint and tests pass.
+[pre-start]
+setup = "scripts/setup-worktree.sh"

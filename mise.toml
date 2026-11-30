@@ -1,0 +1,7 @@
+# Pins the system tools the hooks and CI share; `mise install` sets them up locally.
+[tools]
+node = "26"
+bun = "1.4.5"
+shellcheck = "0.11.0"
+shfmt = "3.13.1"
+zizmor = "1.32.0"

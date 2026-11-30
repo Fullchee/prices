@@ -1,0 +1,24 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  // Its 5-day minimumReleaseAge matches `install.minimumReleaseAge` in bunfig.toml.
+  extends: ["github>Fullchee/renovate-config"],
+  enabledManagers: ["bun", "github-actions"],
+  packageRules: [
+    // devEngines ranges are minimums; mise pins the local versions.
+    { matchManagers: ["bun"], matchDepNames: ["bun", "node"], enabled: false },
+    {
+      matchManagers: ["bun"],
+      matchDepTypes: ["devDependencies"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "dev dependencies",
+      automerge: true,
+    },
+    // The vite alias and @oxlint/plugins must match what vite-plus bundles.
+    {
+      matchPackageNames: ["vite-plus", "vite", "@voidzero-dev/vite-plus-core", "@oxlint/plugins"],
+      groupName: "vite-plus",
+      automerge: false,
+    },
+    { matchManagers: ["github-actions"], groupName: "github actions" },
+  ],
+}
