@@ -197,6 +197,8 @@ The primary device for everyone, don’t buy crappy phones anymore
 
 ### Robot vacuum
 
+Decision (2026-11): [robot-vacuum.md](robot-vacuum.md)
+
 * Set and forget?  
 * Mop attachment  
 * Tier 1:   
