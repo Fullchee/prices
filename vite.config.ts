@@ -1,13 +1,37 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 
+// The Cloudflare plugin starts workerd, which can't load the test runner; tests reach D1 through getPlatformProxy instead.
+// eslint-disable-next-line node/no-process-env -- Vitest marks its own runs only through this env var.
+const appPlugins = process.env["VITEST"]
+  ? []
+  : [
+      cloudflare({ viteEnvironment: { name: "ssr" } }),
+      tanstackStart({
+        // One prerendered shell serves every page, so the app opens offline; data comes from server functions.
+        spa: { enabled: true, prerender: { outputPath: "/index" } },
+        router: { addExtensions: true },
+      }),
+      viteReact(),
+    ];
+
 export default defineConfig({
+  plugins: appPlugins,
   fmt: {
     printWidth: 120,
     // The shopping notes are a pasted export, kept as written.
-    ignorePatterns: ["bun.lock", "tools/oxlint/anti-slop/**", "Shopping Notes (Price comparisons).md"],
+    ignorePatterns: [
+      "bun.lock",
+      "tools/oxlint/anti-slop/**",
+      "Shopping Notes (Price comparisons).md",
+      // TanStack Router writes this file on every dev and build run.
+      "src/routeTree.gen.ts",
+    ],
   },
   lint: {
-    ignorePatterns: ["tools/oxlint/anti-slop/**"],
+    ignorePatterns: ["tools/oxlint/anti-slop/**", "src/routeTree.gen.ts"],
     plugins: ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "node"],
     categories: {
       correctness: "error",
@@ -42,6 +66,8 @@ export default defineConfig({
       "anti-slop/require-safety-comment-for-type-assertion": "error",
       "anti-slop/no-runtime-typeof": ["error", { allowInTypeGuards: true }],
       "eslint/max-lines": ["error", { max: 800 }],
+      // Route files name their component before its declaration; function declarations are hoisted, so this is safe.
+      "eslint/no-use-before-define": ["error", { functions: false }],
       "eslint/no-duplicate-imports": ["error", { allowSeparateTypeImports: true }],
       "unicorn/filename-case": ["error", { cases: { camelCase: true, kebabCase: true } }],
       "typescript/consistent-type-definitions": ["error", "type"],
@@ -116,6 +142,11 @@ export default defineConfig({
           // Vite+ requires explicit imports from vite-plus/test.
           "vitest/no-importing-vitest-globals": "off",
         },
+      },
+      {
+        // An ambient declaration file must stay a script, or its namespace stops being global.
+        files: ["**/*.d.ts"],
+        rules: { "import/unambiguous": "off" },
       },
       {
         // Vite+ and commitlint load their config from a default export; Workers load their handler from one.

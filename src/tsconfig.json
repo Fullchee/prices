@@ -1,9 +1,11 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    // Workers run on workerd, not in a browser.
-    "lib": ["ESNext"],
+    // Vite bundles the app, so imports resolve the way a bundler resolves them.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
     "types": ["@cloudflare/workers-types", "node", "vite-plus/client"]
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts", "**/*.tsx"]
 }

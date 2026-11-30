@@ -19,22 +19,32 @@
     "lint:tf": "scripts/lint-tf.sh",
     "infra:plan": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra plan",
     "infra:apply": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra apply && node scripts/sync-access-vars.ts",
-    "dev": "wrangler d1 migrations apply prices --local && wrangler dev",
-    "deploy": "wrangler d1 migrations apply prices --remote && wrangler deploy"
+    "dev": "wrangler d1 migrations apply prices --local && vp dev",
+    "deploy": "vp build && wrangler d1 migrations apply prices --remote && wrangler deploy",
+    "build": "vp build && node scripts/build-sw.ts"
   },
   "dependencies": {
-    "jose": "^6.2.18"
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.169.7",
+    "jose": "^6.2.18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@cloudflare/workers-types": "^5.20261125.1",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@oxlint/plugins": "1.94.0",
     "@types/node": "^26.6.7",
+    "@types/react": "^19.3.2",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "fallow": "^3.48.0",
     "lefthook": "^2.2.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0",
+    "workbox-build": "^7.4.1",
     "wrangler": "^4.168.0"
   },
   "overrides": {

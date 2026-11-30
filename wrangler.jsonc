@@ -1,15 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prices",
-  "main": "src/worker/index.ts",
+  "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   // Access guards only the workers.dev URL; preview URLs would bypass it.
   "preview_urls": false,
   "assets": {
-    "directory": "public",
-    // Static files skip the Worker; only the API needs the Access check and the database.
-    "run_worker_first": ["/api/*"],
+    // Every page is the prerendered shell in index.html.
+    "not_found_handling": "single-page-application",
+    // Static files skip the Worker; only server functions need the Access check and the database.
+    "run_worker_first": ["/_serverFn/*"],
   },
   "d1_databases": [
     {
@@ -23,6 +25,8 @@
     // `bun run infra:apply` fills these in from Terraform; see README.
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
+    // Start renders only the app shell. Its prerender sets this flag in Node, which the Cloudflare preview Worker can't see.
+    "TSS_SHELL": "true",
   },
   "observability": { "enabled": true },
 }

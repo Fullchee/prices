@@ -1,0 +1,39 @@
+:root {
+  --bg: #fff;
+  --fg: #111;
+  --muted: #666;
+  --ok: #0a7d32;
+  --bad: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111;
+    --fg: #eee;
+    --muted: #999;
+    --ok: #5fd17f;
+    --bad: #ff8a80;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.status {
+  color: var(--muted);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.bad {
+  color: var(--bad);
+}
