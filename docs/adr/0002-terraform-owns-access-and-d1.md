@@ -18,6 +18,6 @@ Date: 2026-11-30
 
 ## Consequences
 
-- Who can sign in is reviewed in a PR, though the email itself stays in a git-ignored `terraform.tfvars` because the repo is public.
+- The Access app and policy rules are reviewed in PRs. The allowed emails stay in a git-ignored `terraform.tfvars`, because the repo is public.
 - CI checks `infra/` with `terraform validate` and tflint, but never plans or applies: that needs a Cloudflare token.
 - Losing local state means re-importing or recreating the Access app.

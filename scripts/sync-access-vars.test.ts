@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { withAccessVars } from "./sync-access-vars.ts";
+import { accessVarsFrom, withAccessVars } from "#scripts/sync-access-vars.ts";
 
 const vars = { ACCESS_AUD: "abc123", ACCESS_TEAM_DOMAIN: "me.cloudflareaccess.com" };
 
@@ -25,5 +25,16 @@ describe("withAccessVars", () => {
 
   it("fails when a var is missing, so the Worker never deploys without it", () => {
     expect(() => withAccessVars(`{ "vars": { "ACCESS_AUD": "" } }`, vars)).toThrow('no "ACCESS_TEAM_DOMAIN" var');
+  });
+});
+
+describe("accessVarsFrom", () => {
+  it("maps the Terraform outputs to the Worker vars", () => {
+    const outputs = {
+      access_aud: { value: "abc123" },
+      access_team_domain: { value: "me.cloudflareaccess.com" },
+    };
+
+    expect(accessVarsFrom(outputs)).toStrictEqual(vars);
   });
 });

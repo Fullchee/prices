@@ -4,6 +4,7 @@
   "type": "module",
   "imports": {
     "#db/*": "./db/*",
+    "#scripts/*": "./scripts/*",
     "#src/*": "./src/*"
   },
   "scripts": {

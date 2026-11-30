@@ -42,7 +42,8 @@ Sign-in is Cloudflare Access with a one-time PIN sent to an allowed email. The A
    - Access: Organizations, Identity Providers, and Groups → Read
    - D1 → Edit
    - Workers Scripts → Read
-3. Copy `infra/terraform.tfvars.example` to `infra/terraform.tfvars` and fill in your account ID and email.
+3. If you turned on Access for `workers.dev` in the dashboard before, delete that `prices` app under **Zero Trust → Access → Applications**. Terraform creates its own.
+4. Copy `infra/terraform.tfvars.example` to `infra/terraform.tfvars` and fill in your account ID and email.
 
 ### Apply changes
 
