@@ -4,12 +4,12 @@ Gathered 2026-11-29. Project Hammer details live in [project-hammer.md](project-
 
 ## Price sources by store
 
-| Store | Source | Match products by |
-|---|---|---|
-| **No Frills, Loblaws** | [Project Hammer](https://www.projecthammer.org/get-the-data.html) (daily) and Flipp flyers | Barcode |
-| **Food Basics** | Flipp flyers | Barcode, from the flyer item's "buy now" link (`…/p/068200010144`) |
-| **Costco** | Flipp flyers, [cocoeast.ca](https://cocoeast.ca/) (Ontario sales blog) | Costco item number (`/100749363`), not barcode |
-| **FreshCo** | Flipp flyers | Name only. Items are often bundled ("Tropicana OJ or Natrel Milk"). |
+| Store                  | Source                                                                                     | Match products by                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| **No Frills, Loblaws** | [Project Hammer](https://www.projecthammer.org/get-the-data.html) (daily) and Flipp flyers | Barcode                                                             |
+| **Food Basics**        | Flipp flyers                                                                               | Barcode, from the flyer item's "buy now" link (`…/p/068200010144`)  |
+| **Costco**             | Flipp flyers, [cocoeast.ca](https://cocoeast.ca/) (Ontario sales blog)                     | Costco item number (`/100749363`), not barcode                      |
+| **FreshCo**            | Flipp flyers                                                                               | Name only. Items are often bundled ("Tropicana OJ or Natrel Milk"). |
 
 - **Flipp's unofficial API** works with no key (tested 2026-11-29): `https://backflipp.wishabi.com/flipp/items/search?locale=en-ca&postal_code=<postal>&q=<query>`. Its terms are unknown, so it may break. [ashwnn/flipp-mcp](https://github.com/ashwnn/flipp-mcp) runs it on Cloudflare Workers and caches per postal code.
 - **Flyers hold sale prices only**, never regular shelf prices.
@@ -20,12 +20,12 @@ Gathered 2026-11-29. Project Hammer details live in [project-hammer.md](project-
 
 ## Prior art
 
-| Project | Worth copying | Avoid |
-|---|---|---|
-| [rrrrvvvv/grocery-comparator](https://github.com/rrrrvvvv/grocery-comparator) (Flipp → JSON → static PWA) | Live GOOD/FAIR/HIGH badge as you type a price. Manual target price: good ≤ target, fair ≤ target × 1.15. Shows sample count. | Text-search matching pollutes history (bananas at $12.00, $0.35, $3.57). One "best across stores" series. |
-| [Ayaan2266/grocery-tracker](https://github.com/Ayaan2266/grocery-tracker) (PC Express API → Postgres → Next.js) | "Typical" = median weighted by days each price lasted. Verdicts: new / lowest / below / typical / above, with "Lowest in N days". Unit price derived from price ÷ size, never copied. Stores declared "was" price apart from inferred regular price. | PC Express API breaks Loblaw's terms. |
-| [My Price Log](https://zornslemma.github.io/my-price-log-docs) (Android price book) | Per-store history, unit prices | No barcode, no web |
-| [Price Grab](https://github.com/jkzilla/Price-Grab) | Shelf photo → LLM → JSON | Needs a paid LLM |
+| Project                                                                                                         | Worth copying                                                                                                                                                                                                                                        | Avoid                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [rrrrvvvv/grocery-comparator](https://github.com/rrrrvvvv/grocery-comparator) (Flipp → JSON → static PWA)       | Live GOOD/FAIR/HIGH badge as you type a price. Manual target price: good ≤ target, fair ≤ target × 1.15. Shows sample count.                                                                                                                         | Text-search matching pollutes history (bananas at $12.00, $0.35, $3.57). One "best across stores" series. |
+| [Ayaan2266/grocery-tracker](https://github.com/Ayaan2266/grocery-tracker) (PC Express API → Postgres → Next.js) | "Typical" = median weighted by days each price lasted. Verdicts: new / lowest / below / typical / above, with "Lowest in N days". Unit price derived from price ÷ size, never copied. Stores declared "was" price apart from inferred regular price. | PC Express API breaks Loblaw's terms.                                                                     |
+| [My Price Log](https://zornslemma.github.io/my-price-log-docs) (Android price book)                             | Per-store history, unit prices                                                                                                                                                                                                                       | No barcode, no web                                                                                        |
+| [Price Grab](https://github.com/jkzilla/Price-Grab)                                                             | Shelf photo → LLM → JSON                                                                                                                                                                                                                             | Needs a paid LLM                                                                                          |
 
 Neither grocery repo keys products by barcode.
 

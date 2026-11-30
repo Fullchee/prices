@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.wrangler/
+.dev.vars
+.env*
+!.env.example
+.DS_Store
+*.log
+.plans/
+CLAUDE.local.md
+.fallow/

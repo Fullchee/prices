@@ -1,0 +1,41 @@
+{
+  "name": "prices",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "lefthook install",
+    "check": "vp check",
+    "format": "vp fmt",
+    "test": "vp test run",
+    "lint:sh": "node scripts/lint-sh.ts",
+    "fallow": "fallow --quiet --fail-on-issues",
+    "secrets:scan": "uvx --from detect-secrets==1.5.0 detect-secrets scan --baseline .secrets.baseline",
+    "lint:actions": "zizmor --offline .github"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@oxlint/plugins": "1.94.0",
+    "@types/node": "^26.6.7",
+    "fallow": "^3.48.0",
+    "lefthook": "^2.2.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": ">=1.4.4"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.x"
+    }
+  },
+  "trustedDependencies": [
+    "lefthook"
+  ]
+}

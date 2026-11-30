@@ -1,5 +1,13 @@
 # prices
 
+## Commands
+
+- **Setup**: `mise install && bun install` (lefthook installs the git hooks).
+- **Check**: `bun run check` runs Vite+ format, lint and type checks; `bun run check --fix` fixes what it can.
+- **Test**: `bun run test` (Vitest via Vite+). Import test helpers from `vite-plus/test`.
+- **Dead code and duplication**: `bun run fallow`.
+- **Scripts and workflows**: `bun run lint:sh`, `bun run lint:actions`.
+
 ## Agent skills
 
 ### Issue tracker
