@@ -20,7 +20,7 @@
     "infra:plan": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra plan",
     "infra:apply": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra apply && node scripts/sync-access-vars.ts",
     "dev": "wrangler d1 migrations apply prices --local && vp dev",
-    "deploy": "vp build && wrangler d1 migrations apply prices --remote && wrangler deploy",
+    "deploy": "bun run build && wrangler d1 migrations apply prices --remote && wrangler deploy",
     "build": "vp build && node scripts/build-sw.ts"
   },
   "dependencies": {
