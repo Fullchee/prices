@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prices</title>
+    <meta name="theme-color" content="#0a7d32" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- iOS ignores the manifest icons and SVG touch icons. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #111;
+        --muted: #666;
+        --ok: #0a7d32;
+        --bad: #b3261e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111;
+          --fg: #eee;
+          --muted: #999;
+          --ok: #5fd17f;
+          --bad: #ff8a80;
+        }
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      #status {
+        color: var(--muted);
+      }
+      #status.ok {
+        color: var(--ok);
+      }
+      #status.bad {
+        color: var(--bad);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Prices</h1>
+    <p id="status">Checking the connection…</p>
+    <script type="module">
+      const status = document.querySelector("#status");
+      const response = await fetch("/api/health");
+      if (response.ok) {
+        const { stores } = await response.json();
+        status.textContent = `Connected. ${stores} stores ready.`;
+        status.className = "ok";
+      } else {
+        status.textContent = `Not signed in (HTTP ${response.status}).`;
+        status.className = "bad";
+      }
+    </script>
+  </body>
+</html>

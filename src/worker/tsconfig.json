@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // Workers run on workerd, not in a browser.
+    "lib": ["ESNext"],
+    "types": ["@cloudflare/workers-types", "node", "vite-plus/client"]
+  },
+  "include": ["**/*.ts"]
+}

@@ -118,8 +118,8 @@ export default defineConfig({
         },
       },
       {
-        // Vite+ and commitlint load their config from a default export.
-        files: ["vite.config.ts", "commitlint.config.ts"],
+        // Vite+ and commitlint load their config from a default export; Workers load their handler from one.
+        files: ["vite.config.ts", "commitlint.config.ts", "src/worker/index.ts"],
         rules: { "import/no-default-export": "off" },
       },
       {
