@@ -2,24 +2,24 @@
 
 A personal "is this a good price?" checker for groceries. See [docs/intent/price-checker.md](docs/intent/price-checker.md).
 
-Runs free on Cloudflare: a Worker serves the app from `public/` and the API from `src/worker/`, backed by the D1 database `prices`.
+Runs free on Cloudflare as a [TanStack Start](https://tanstack.com/start) app in SPA mode, backed by the D1 database `prices`. Every page is one prerendered shell, cached by a service worker so the app opens offline. Data comes from server functions, the only requests that reach the Worker. See [ADR 3](docs/adr/0003-tanstack-start-spa-mode.md).
 
 ## Develop
 
 ```sh
 mise install && bun install
-bun run dev    # applies migrations to a local D1, then serves http://localhost:8787
+bun run dev    # applies migrations to a local D1, then serves http://localhost:5173
 bun run test
 bun run check
 ```
 
-On `localhost` the API skips the Access check.
+On `localhost` the server functions skip the Access check. The service worker exists only in a build (`bun run build`).
 
 ## Deploy
 
 ```sh
 bunx wrangler login   # once
-bun run deploy        # applies new migrations to the remote D1, then deploys
+bun run deploy        # builds, applies new migrations to the remote D1, then deploys
 ```
 
 Live at https://prices.fullchee.workers.dev.
@@ -32,7 +32,7 @@ Live at https://prices.fullchee.workers.dev.
 | D1 database, Access app and policy          | Terraform (`infra/`)          |
 | Zero Trust team, API token, Terraform state | You, once (below)             |
 
-Sign-in is Cloudflare Access with a one-time PIN sent to an allowed email. The API answers 401 until Access is set up.
+Sign-in is Cloudflare Access with a one-time PIN sent to an allowed email. Server functions answer 401 until Access is set up.
 
 ### One-time setup
 

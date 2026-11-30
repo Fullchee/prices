@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    // Vite bundles the app, so imports resolve the way a bundler resolves them.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["@cloudflare/workers-types", "node", "vite-plus/client"]
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
