@@ -10,3 +10,8 @@ coverage/
 .plans/
 CLAUDE.local.md
 .fallow/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example

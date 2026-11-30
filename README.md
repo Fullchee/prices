@@ -24,18 +24,40 @@ bun run deploy        # applies new migrations to the remote D1, then deploys
 
 Live at https://prices.fullchee.workers.dev.
 
-## Login (Cloudflare Access)
+## Infrastructure
 
-The API answers 401 until these steps are done. Do them once.
+| Piece                                       | Managed by                    |
+| ------------------------------------------- | ----------------------------- |
+| Worker code, bindings, `workers.dev` route  | `wrangler` (`wrangler.jsonc`) |
+| D1 database, Access app and policy          | Terraform (`infra/`)          |
+| Zero Trust team, API token, Terraform state | You, once (below)             |
 
-1. In the Cloudflare dashboard, open **Workers & Pages → prices → Settings → Domains & Routes**.
-2. Next to `workers.dev`, turn on **Cloudflare Access**. Set up a Zero Trust team if asked (free for up to 50 users).
-3. Open **Manage Cloudflare Access**. Copy the **Application Audience (AUD) tag** and the team domain (`<team>.cloudflareaccess.com`).
-4. Check the policy allows only your email.
-5. Put both values in `wrangler.jsonc` under `vars` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`), then run `bun run deploy`.
-6. Open https://prices.fullchee.workers.dev, sign in, and check it says "Connected. 5 stores ready."
+Sign-in is Cloudflare Access with a one-time PIN sent to an allowed email. The API answers 401 until Access is set up.
 
-The Worker checks the Access token itself as well, so preview URLs and a misconfigured Access app still get 401.
+### One-time setup
+
+1. In the Cloudflare dashboard, open **Zero Trust** and create a team on the free plan.
+2. Create an API token (**My Profile → API Tokens → Create Custom Token**) with these account permissions:
+   - Access: Apps and Policies → Edit
+   - Access: Organizations, Identity Providers, and Groups → Read
+   - D1 → Edit
+   - Workers Scripts → Read
+3. Copy `infra/terraform.tfvars.example` to `infra/terraform.tfvars` and fill in your account ID and email.
+
+### Apply changes
+
+```sh
+export CLOUDFLARE_API_TOKEN=…
+bun run infra:plan
+bun run infra:apply   # applies, then writes the Access vars into wrangler.jsonc
+bun run deploy
+```
+
+Commit the updated `wrangler.jsonc`, then open https://prices.fullchee.workers.dev. It should say "Connected. 5 stores ready."
+
+Terraform state lives in `infra/terraform.tfstate`, which git ignores. If you lose it, `bun run infra:apply` re-imports the database; delete the old Access app and policy in the dashboard first.
+
+The Worker checks the Access token itself as well, so a misconfigured Access app still gets 401.
 
 ## Database
 

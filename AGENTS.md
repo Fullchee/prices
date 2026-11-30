@@ -6,7 +6,8 @@
 - **Check**: `bun run check` runs Vite+ format, lint and type checks; `bun run check --fix` fixes what it can.
 - **Test**: `bun run test` (Vitest via Vite+). Import test helpers from `vite-plus/test`.
 - **Dead code and duplication**: `bun run fallow`.
-- **Scripts and workflows**: `bun run lint:sh`, `bun run lint:actions`.
+- **Scripts and workflows**: `bun run lint:sh`, `bun run lint:actions`, `bun run lint:tf`.
+- **Infra**: `bun run infra:plan`, then `bun run infra:apply`. Needs `CLOUDFLARE_API_TOKEN` and `infra/terraform.tfvars`; see README.
 
 ## Agent skills
 

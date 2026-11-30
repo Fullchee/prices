@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
           # fallow reads git history for churn hotspots.
           fetch-depth: 0
-      # Installs node, bun, shellcheck, shfmt and zizmor at the versions mise.toml pins.
+      # Installs node, bun, shellcheck, shfmt, zizmor, terraform and tflint at the versions mise.toml pins.
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
       - run: bun install --frozen-lockfile
 
@@ -37,4 +37,6 @@ jobs:
       - run: bun run fallow
         if: ${{ !cancelled() }}
       - run: bun run lint:actions
+        if: ${{ !cancelled() }}
+      - run: bun run lint:tf
         if: ${{ !cancelled() }}

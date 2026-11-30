@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars, which git ignores: the repo is public.
+account_id     = "0123456789abcdef0123456789abcdef"
+allowed_emails = ["me@example.com"]

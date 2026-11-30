@@ -15,6 +15,9 @@
     "fallow": "fallow --quiet --fail-on-issues",
     "secrets:scan": "uvx --from detect-secrets==1.5.0 detect-secrets scan --baseline .secrets.baseline",
     "lint:actions": "zizmor --offline .github",
+    "lint:tf": "scripts/lint-tf.sh",
+    "infra:plan": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra plan",
+    "infra:apply": "terraform -chdir=infra init -input=false >/dev/null && terraform -chdir=infra apply && node scripts/sync-access-vars.ts",
     "dev": "wrangler d1 migrations apply prices --local && wrangler dev",
     "deploy": "wrangler d1 migrations apply prices --remote && wrangler deploy"
   },
