@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prices",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "public",
+    // Static files skip the Worker; only the API needs the Access check and the database.
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prices",
+      "database_id": "1e2ea1c8-f1fb-44da-9519-7c706235c787",
+      "migrations_dir": "db/migrations",
+    },
+  ],
+  "vars": {
+    // Filled in after Cloudflare Access is set up; see README.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+  },
+  "observability": { "enabled": true },
+}

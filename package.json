@@ -2,6 +2,10 @@
   "name": "prices",
   "private": true,
   "type": "module",
+  "imports": {
+    "#db/*": "./db/*",
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "prepare": "lefthook install",
     "check": "vp check",
@@ -10,9 +14,15 @@
     "lint:sh": "node scripts/lint-sh.ts",
     "fallow": "fallow --quiet --fail-on-issues",
     "secrets:scan": "uvx --from detect-secrets==1.5.0 detect-secrets scan --baseline .secrets.baseline",
-    "lint:actions": "zizmor --offline .github"
+    "lint:actions": "zizmor --offline .github",
+    "dev": "wrangler d1 migrations apply prices --local && wrangler dev",
+    "deploy": "wrangler d1 migrations apply prices --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "jose": "^6.2.18"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261125.1",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@oxlint/plugins": "1.94.0",
@@ -20,7 +30,8 @@
     "fallow": "^3.48.0",
     "lefthook": "^2.2.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
-    "vite-plus": "1.7.0"
+    "vite-plus": "1.7.0",
+    "wrangler": "^4.168.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
