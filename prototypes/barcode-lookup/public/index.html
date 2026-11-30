@@ -53,6 +53,8 @@
 
 <script type="module">
 const $ = (id) => document.getElementById(id);
+// Show failures on the page; a phone has no console to read.
+window.addEventListener("unhandledrejection", (e) => { $("status").textContent = `Error: ${e.reason}`; });
 const scans = [];
 let lastCode = null;
 
@@ -113,7 +115,10 @@ function render() {
 
 $("start").onclick = async () => {
   const { detector, engine } = await getDetector();
-  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+  // The browser default is 640×480, too blurry for barcode bars.
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 }, advanced: [{ focusMode: "continuous" }] },
+  });
   const video = $("video");
   video.srcObject = stream;
   video.hidden = false;
@@ -130,11 +135,23 @@ $("start").onclick = async () => {
   }, 300);
 };
 
+// Phone photos are ~12 MP; barcode readers miss or choke on images that large.
+async function shrink(file, maxSide = 1600) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 $("photo").onchange = async () => {
   const file = $("photo").files[0];
   if (!file) return;
+  $("status").textContent = `Reading photo (${Math.round(file.size / 1024)} KB)…`;
   const { detector } = await getDetector();
-  const [hit] = await detector.detect(await createImageBitmap(file));
+  const [hit] = await detector.detect(await shrink(file));
   $("photo").value = "";
   if (!hit) {
     $("status").textContent = "No barcode found in the photo. Try closer, with the barcode flat and in focus.";
