@@ -3,6 +3,9 @@
   "name": "prices",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  // Access guards only the workers.dev URL; preview URLs would bypass it.
+  "preview_urls": false,
   "assets": {
     "directory": "public",
     // Static files skip the Worker; only the API needs the Access check and the database.
@@ -17,7 +20,7 @@
     },
   ],
   "vars": {
-    // Filled in after Cloudflare Access is set up; see README.
+    // `bun run infra:apply` fills these in from Terraform; see README.
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
   },

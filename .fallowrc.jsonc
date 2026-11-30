@@ -6,7 +6,7 @@
     "patterns": ["."],
   },
   // System tools: mise.toml pins all but uvx, which comes with uv.
-  "ignoreBinaries": ["shellcheck", "shfmt", "zizmor", "uvx"],
+  "ignoreBinaries": ["shellcheck", "shfmt", "zizmor", "terraform", "tflint", "uvx"],
   // Imported only by the vendored anti-slop plugin, which is ignored above.
   "ignoreDependencies": ["@oxlint/plugins"],
   // Strict: every warn-by-default rule fails, plus the opt-in checks.

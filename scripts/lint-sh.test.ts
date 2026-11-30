@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { notBash } from "./lint-sh.ts";
+import { notBash } from "#scripts/lint-sh.ts";
 
 const firstLines = new Map([
   ["a.sh", "#!/usr/bin/env bash"],
