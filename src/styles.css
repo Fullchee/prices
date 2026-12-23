@@ -37,3 +37,7 @@ body {
 .status.bad {
   color: var(--bad);
 }
+
+.status a {
+  color: inherit;
+}
