@@ -21,3 +21,4 @@ Date: 2026-11-30
 - Loaders run in the browser and call server functions. Offline, they fail; queueing scans offline is future work.
 - Moving to server rendering later means dropping SPA mode and `TSS_SHELL`, not rewriting routes.
 - Tests reach D1 through `getPlatformProxy`, because the Cloudflare Vite plugin can't start inside Vitest. `vite.config.ts` drops the app plugins under Vitest.
+- Reloading a cached page never reaches Cloudflare Access. An expired session signs in again through `/sign-in`, and the service worker leaves `/sign-in` and `/cdn-cgi/*` to the network.

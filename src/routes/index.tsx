@@ -10,7 +10,11 @@ export const Route = createFileRoute("/")({
   component: Home,
   pendingComponent: () => <p className="status">Checking the connection…</p>,
   // An expired Access session redirects the call to the login page cross-origin, which throws.
-  errorComponent: () => <p className="status bad">Not signed in. Reload to sign in again.</p>,
+  errorComponent: () => (
+    <p className="status bad">
+      Not signed in. <a href="/sign-in">Sign in again</a>
+    </p>
+  ),
 });
 
 function Home() {
