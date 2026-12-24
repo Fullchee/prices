@@ -8,7 +8,7 @@
 - **Test**: `bun run test` (Vitest via Vite+). Import test helpers from `vite-plus/test`.
 - **Dead code and duplication**: `bun run fallow`.
 - **Scripts and workflows**: `bun run lint:sh`, `bun run lint:actions`, `bun run lint:tf`.
-- **Infra**: `bun run infra:plan`, then `bun run infra:apply`. Needs `CLOUDFLARE_API_TOKEN` and `infra/terraform.tfvars`; see README.
+- **Infra**: `bun run infra:plan`, then `bun run infra:apply`. Needs `CLOUDFLARE_API_TOKEN` and `infra/terraform.tfvars`. Before you change infrastructure or the database schema, read `docs/infrastructure.md`.
 
 ## Agent skills
 
@@ -23,3 +23,7 @@ Default labels, each named after its role (`needs-triage`, `ready-for-agent`, ..
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Lessons log
+
+Each line is one rule, added after a mistake: the right action first, then why. Insert it at a random spot in the list.
