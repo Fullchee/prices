@@ -1,5 +1,7 @@
 # prices
 
+Playbooks: `~/personal-projects/home/docs/playbooks/pwa.md` and `~/personal-projects/home/docs/playbooks/cloudflare-worker.md`. Add lessons that apply to every project of these types there, not here.
+
 ## Commands
 
 - **Setup**: `mise install && bun install` (lefthook installs the git hooks).
