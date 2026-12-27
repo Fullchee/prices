@@ -14,7 +14,7 @@
     ]
   },
   "extraKnownMarketplaces": {
-    "fullchee": {
+    "fz": {
       "source": {
         "source": "github",
         "repo": "Fullchee/skills"
@@ -23,6 +23,6 @@
     }
   },
   "enabledPlugins": {
-    "workflows@fullchee": true
+    "fz@fz": true
   }
 }
