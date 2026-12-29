@@ -31,8 +31,7 @@ export default defineConfig({
     ],
   },
   lint: {
-    // The Workflow tool runs its scripts with top-level await and injected globals, which these rules reject.
-    ignorePatterns: ["tools/oxlint/anti-slop/**", "src/routeTree.gen.ts", ".claude/workflows/**"],
+    ignorePatterns: ["tools/oxlint/anti-slop/**", "src/routeTree.gen.ts"],
     plugins: ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "node"],
     categories: {
       correctness: "error",
