@@ -21,6 +21,7 @@
         "@types/react": "^19.3.2",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.0",
+        "backlog.md": "2.0.6",
         "fallow": "^3.48.0",
         "lefthook": "^2.2.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
@@ -776,6 +777,20 @@
     "babel-plugin-polyfill-corejs3": ["babel-plugin-polyfill-corejs3@0.14.2", "", { "dependencies": { "@babel/helper-define-polyfill-provider": "^0.6.8", "core-js-compat": "^3.48.0" }, "peerDependencies": { "@babel/core": "^7.4.0 || ^8.0.0-0 <8.0.0" } }, "sha512-coWpDLJ410R781Npmn/SIBZEsAetR4xVi0SxLMXPaMO4lSf1MwnkGYMtkFxew0Dn8B3/CpbpYxN0JCgg8mn67g=="],
 
     "babel-plugin-polyfill-regenerator": ["babel-plugin-polyfill-regenerator@0.6.8", "", { "dependencies": { "@babel/helper-define-polyfill-provider": "^0.6.8" }, "peerDependencies": { "@babel/core": "^7.4.0 || ^8.0.0-0 <8.0.0" } }, "sha512-M762rNHfSF1EV3SLtnCJXFoQbbIIz0OyRwnCmV0KPC7qosSfCO0QLTSuJX3ayAebubhE6oYBAYPrBA5ljowaZg=="],
+
+    "backlog.md": ["backlog.md@2.0.6", "", { "optionalDependencies": { "backlog.md-darwin-arm64": "2.0.6", "backlog.md-darwin-x64": "2.0.6", "backlog.md-linux-arm64": "2.0.6", "backlog.md-linux-x64": "2.0.6", "backlog.md-windows-arm64": "2.0.6", "backlog.md-windows-x64": "2.0.6" }, "bin": { "backlog": "cli.js" } }, "sha512-ZdpVBr8VBvqYbmhi2nnihPwbVabTqfeNPGkHoTJrkynrrVEUjP9C3XuenFIpw1hydYhRGrVDhEAaM894xYQtyQ=="],
+
+    "backlog.md-darwin-arm64": ["backlog.md-darwin-arm64@2.0.6", "", { "os": "darwin", "cpu": "arm64" }, "sha512-fte5VsYOb/Xdf1aX2RRWqjkTp56CAU8qkaufqL2Pra0Yw14wgqMTEdgC9UIKfpGYXcSOjFG3TXOhFNxr0TQMSw=="],
+
+    "backlog.md-darwin-x64": ["backlog.md-darwin-x64@2.0.6", "", { "os": "darwin", "cpu": "x64" }, "sha512-SG+7KxFmUi76+8JpzCUZwn3EyL2hJEOTXioBP4siLxgNj732198ZSWOwHN8aKbFvuBlAHocOBMFTxKFWreZEAw=="],
+
+    "backlog.md-linux-arm64": ["backlog.md-linux-arm64@2.0.6", "", { "os": "linux", "cpu": "arm64" }, "sha512-4ezMujIb6r3mQ+X9Si1v9MV+kuPSiTTdXrZ2dItFbZAZ2pzQjcWr3KYTAJs5vOGcaqvwnQPXfPA4BMR6e0MU6w=="],
+
+    "backlog.md-linux-x64": ["backlog.md-linux-x64@2.0.6", "", { "os": "linux", "cpu": "x64" }, "sha512-vh3loARpwO9FMPRNbnbnCI7iI/Nznvbi8d9BDb1VRe1rfKv1Ut/tlY3PisqyigL/zqV2XAfuusFp41PE/6eFFA=="],
+
+    "backlog.md-windows-arm64": ["backlog.md-windows-arm64@2.0.6", "", { "os": "win32", "cpu": "arm64" }, "sha512-RxlAtSDf7CowHOoXk8WBV7234RI3mKNHjzdr4zQVZotNo6UcSrXbuUgdh7m3B84ACCNEUcsSX1NXPIbzTheiSw=="],
+
+    "backlog.md-windows-x64": ["backlog.md-windows-x64@2.0.6", "", { "os": "win32", "cpu": "x64" }, "sha512-l/AC2fHhqMiEP1G++GO4xaA0nqQ7wZdGPvy/fL/UaeudCTCbr6N+Od8JE8jBrrrtxEHYnAINkp4HaA2kMKLodQ=="],
 
     "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
 

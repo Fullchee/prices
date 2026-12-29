@@ -8,6 +8,7 @@
     "#src/*": "./src/*"
   },
   "scripts": {
+    "backlog": "backlog",
     "prepare": "lefthook install",
     "check": "vp check",
     "format": "vp fmt",
@@ -40,6 +41,7 @@
     "@types/react": "^19.3.2",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "backlog.md": "2.0.6",
     "fallow": "^3.48.0",
     "lefthook": "^2.2.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",

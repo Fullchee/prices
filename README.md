@@ -15,6 +15,10 @@ bun run check
 
 On `localhost` the server functions skip the Access check. The service worker exists only in a build (`bun run build`).
 
+## Tasks
+
+Open work lives in `backlog/tasks/`. Run `bun run backlog browser` to see the board. Commands: [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
+
 ## Deploy
 
 ```sh

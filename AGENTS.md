@@ -16,11 +16,15 @@ Playbooks: `~/personal-projects/home/docs/playbooks/pwa.md` and `~/personal-proj
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `Fullchee/prices`. See `docs/agents/issue-tracker.md`.
+Backlog.md tasks in `backlog/`, through `bun run backlog`. Read `docs/agents/issue-tracker.md` before you create, claim or close a task.
 
 ### Triage labels
 
 Default labels, each named after its role (`needs-triage`, `ready-for-agent`, ...). See `docs/agents/triage-labels.md`.
+
+### Checks and worktrees
+
+Read `docs/agents/checks.md` before you push, and `docs/agents/worktrees.md` when you create a worktree.
 
 ### Domain docs
 

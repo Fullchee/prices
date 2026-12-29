@@ -23,6 +23,8 @@ export default defineConfig({
     printWidth: 120,
     // The shopping notes are a pasted export, kept as written.
     ignorePatterns: [
+      // The Backlog.md CLI writes these files in its own style.
+      "backlog/**",
       "bun.lock",
       "tools/oxlint/anti-slop/**",
       "Shopping Notes (Price comparisons).md",
